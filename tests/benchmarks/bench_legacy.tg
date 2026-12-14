@@ -1,5 +1,5 @@
 # Throughput benchmark for the legacy hashes. Build with --release and run:
-#   daomai build benchmarks/bench_legacy.tg --path . --release -o bench_legacy.exe
+#   daomai build tests/benchmarks/bench_legacy.tg --path . --release -o bench_legacy.exe
 import time
 from md5 import new_md5
 from sha1 import new_sha1

@@ -1,5 +1,5 @@
-﻿# Throughput benchmark. Build with --release and run:
-#   daomai build benchmarks/bench_hash.tg --path . --release -o bench.exe
+# Throughput benchmark. Build with --release and run:
+#   daomai build tests/benchmarks/bench_hash.tg --path . --release -o bench.exe
 import time
 from sha2 import new_hasher
 from sha3 import new_sha3_256, new_sha3_512

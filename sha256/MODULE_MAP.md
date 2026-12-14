@@ -13,11 +13,11 @@
 | SHA3 and SHAKE | `sha3.*` | `sha3/` |
 | LEGACY MD5 and SHA-1 (not for security) | `md5.*`, `sha1.*` | `md5/`, `sha1/` |
 | Constant-time compare, select, zeroize | `subtle.*` | `subtle.tg` |
-| Original SHA-256 API | `sha256.*` | `sha256.tg` |
+| Original SHA-256 API | `sha256.*` | `sha256/` |
 
 ## Source ownership
 
-- `sha256.tg`: original API and block helpers; imports `sha2._core256`, `sha2._hasher`.
+- `sha256/__init__.tg`: original API and block helpers; imports `sha2._core256`, `sha2._hasher`.
 - `sha2/__init__.tg`: public one-shot functions and constructors; imports `sha2._hasher`.
 - `sha2/_hasher.tg`: class `Hasher` (variants 0-5); imports `sha2._core256`, `sha2._core512`.
 - `sha2/_core256.tg`: SHA-256/224 compression and IVs.
@@ -36,3 +36,8 @@
 - `subtle`: `ct_eq_bytes`, `ct_eq_int`, `ct_is_zero`, `ct_select_int`, `ct_select_bytes`, `ct_less_int`, `zeroize`.
 - `sha256`: `sha256`, `sha256_hex`, `sha256_h0`, `sha256_k`, `sha256_compress`, `rotr32`, `be_word_from`, `u32_to_be_bytes`.
 - `md5`, `sha1`: `new_md5()`/`new_sha1()` returning `Hasher` (same methods as `sha2.Hasher`), `md5(data)`, `md5_hex(data)`, `sha1(data)`, `sha1_hex(data)`, `bytes_to_hex`. Legacy, not for security.
+
+## Documentation, tests and benchmarks
+
+- `sha256/docs/`: user documentation; [index](docs/README.md).
+- `tests/`: run `tests/run_tests.ps1`; benchmarks in `tests/benchmarks/`.
