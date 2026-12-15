@@ -1,6 +1,10 @@
 {
   "name": "tigr_sha256",
   "description": "Tigr library exporting sha256.",
+  "summary": "Hashing: SHA-2 (224/256/384/512 and truncated), SHA-3 and SHAKE, legacy MD5 and SHA-1, constant-time compare; one-shot and streaming.",
+  "domain": "crypto",
+  "use_when": "Use it for SHA/MD5 digests; for fast non-cryptographic checksums use tigr_xxhash.",
+  "keywords": ["sha256", "sha2", "sha3", "shake", "sha512", "sha1", "md5", "hash", "digest", "constant-time"],
   "latest": "v0.4.0",
   "versions": {
     "v0.1.2": {
