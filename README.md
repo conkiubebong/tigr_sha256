@@ -1,11 +1,11 @@
-# tigr-sha256
+# tigr_sha256
 
 Hashing for Tigr: SHA-2 (224, 256, 384, 512, 512/224, 512/256), SHA-3 and SHAKE, the legacy MD5 and SHA-1, and constant-time byte comparison. One-shot and streaming APIs. Tested on Windows x64 and Linux x64.
 
 ## Install
 
 ```
-daomai install tigr-sha256
+daomai install tigr_sha256
 ```
 
 ## Quick start

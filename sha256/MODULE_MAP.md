@@ -1,8 +1,8 @@
 # Module map
 
-**tigr-sha256**: hashing (SHA-2 family, SHA-3, SHAKE) and constant-time helpers.
+**tigr_sha256**: hashing (SHA-2 family, SHA-3, SHAKE) and constant-time helpers.
 
-- Distribution: `tigr-sha256`. Import names: `sha256`, `sha2`, `sha3`, `md5`, `sha1`, `subtle`.
+- Distribution: `tigr_sha256`. Import names: `sha256`, `sha2`, `sha3`, `md5`, `sha1`, `subtle`.
 - Dependencies: none.
 
 ## Capabilities

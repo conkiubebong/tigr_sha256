@@ -1,4 +1,4 @@
-# tigr-sha256 documentation
+# tigr_sha256 documentation
 
 - [SHA-2](sha2.md): one-shot, streaming, choosing a variant.
 - [SHA-3 and SHAKE](sha3.md): fixed digests and extendable output.

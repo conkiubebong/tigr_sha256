@@ -1,5 +1,5 @@
 {
-  "name": "tigr-sha256",
+  "name": "tigr_sha256",
   "description": "Tigr library exporting sha256.",
   "latest": "v0.3.0",
   "versions": {
