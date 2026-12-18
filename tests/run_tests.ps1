@@ -8,6 +8,8 @@ foreach ($t in 'test_sha2', 'test_sha3', 'test_legacy') {
     & $Daomai run --path . --path tests "tests/$t.tg"
     if ($LASTEXITCODE -ne 0) { $failed++ }
 }
+& $Daomai run --path . --path tests tests/test_sha2_memory.tg -- 30
+if ($LASTEXITCODE -ne 0) { $failed++ }
 if ($failed -gt 0) { Write-Host "FAILED: $failed test file(s)"; exit 1 }
 Write-Host 'ALL TEST FILES PASSED'
 

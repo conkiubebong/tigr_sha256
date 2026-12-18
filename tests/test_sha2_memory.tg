@@ -1,0 +1,32 @@
+"""Repeated one-shot and streaming SHA-2 checks for native lifetime profiling."""
+
+import sys
+from sha2 import new_sha256, sha256, sha512
+
+
+def main():
+    rounds = int(sys.argv[len(sys.argv) - 1])
+    data: list[int] = [97, 98, 99]
+    want256 = sha256(data)
+    want512 = sha512(data)
+    reusable = new_sha256()
+    head: list[int] = [97, 98]
+    tail: list[int] = [99]
+    for i in range(rounds):
+        narrow = sha256(data)
+        assert narrow == want256
+        wide = sha512(data)
+        assert wide == want512
+        reusable.reset()
+        reusable.update(head)
+        saved = reusable.copy()
+        reusable.update(tail)
+        saved.update(tail)
+        snapshot = reusable.digest()
+        assert snapshot == want256
+        final = saved.finalize()
+        assert final == want256
+    print(rounds)
+
+
+main()
