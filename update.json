@@ -5,7 +5,7 @@
   "domain": "crypto",
   "use_when": "Use it for SHA/MD5 digests; for fast non-cryptographic checksums use tigr_xxhash.",
   "keywords": ["sha256", "sha2", "sha3", "shake", "sha512", "sha1", "md5", "hash", "digest", "constant-time"],
-  "latest": "v0.4.0",
+  "latest": "v0.4.1",
   "versions": {
     "v0.1.2": {
       "url": "https://github.com/conkiubebong/tigr-sha256/releases/download/v0.1.2/tigr-sha256-v0.1.2.zip",
@@ -38,6 +38,12 @@
       "sha256": "badc3ce3c5cca156c1174aca9a79eab4e73619fbe1c3331b3acdcbd6976c8a1b",
       "date": "2026-12-15",
       "dependencies": {}
+    },
+    "v0.4.1": {
+      "url": "https://github.com/conkiubebong/tigr_sha256/releases/download/v0.4.1/tigr_sha256-v0.4.1.zip",
+      "sha256": "93a80b3bc15254ff9cadd8f53c58bb8b948fecc3a19735f4ea48651426646ccd",
+      "date": "2026-12-21",
+      "dependencies": {}
     }
   },
   "imports": [
@@ -49,6 +55,7 @@
     "subtle"
   ],
   "verified_targets": [
-    "windows-x64"
+    "windows-x64",
+    "linux-x64"
   ]
 }
