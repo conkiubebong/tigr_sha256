@@ -1,0 +1,63 @@
+"""Focused native owner cases for all six SHA-2 variants.
+
+Build with --strict --release --mem-stats --mem-debug. Each mode must end
+with live=0 at 1/10/50/100 rounds. The digest mode isolates signing-page use.
+"""
+
+import sys
+from sha2._hasher import Hasher, SHA256
+
+
+def construct() -> None:
+    """Destroy a fresh SHA-256 state and its allocated buffers."""
+    state: Hasher = Hasher(SHA256)
+    assert state.block_size == 64 and state.digest_size == 32
+
+
+def digest(data: list[int]) -> list[int]:
+    """Return digest bytes after both the original and snapshot state are gone."""
+    state: Hasher = Hasher(SHA256)
+    state.update(data)
+    return state.digest()
+
+
+def populated(kind: int, data: list[int]) -> list[int]:
+    """Populate, copy, reset and finalize states while borrowing caller data."""
+    state: Hasher = Hasher(kind)
+    state.update_range(data, 0, 1)
+    saved: Hasher = state.copy()
+    state.update_range(data, 1, len(data))
+    saved.update_range(data, 1, len(data))
+    first: list[int] = state.digest()
+    final: list[int] = saved.finalize()
+    assert first == final
+    state.reset()
+    state.update(data)
+    again: list[int] = state.finalize()
+    assert first == again
+    return first
+
+
+def main() -> None:
+    """Select constructor, digest or all-variant populated lifetime repetitions."""
+    rounds: int = int(sys.argv[len(sys.argv) - 2])
+    mode: str = sys.argv[len(sys.argv) - 1]
+    data: list[int] = [97, 98, 99]
+    for i in range(rounds):
+        if mode == "ctor":
+            construct()
+        elif mode == "digest":
+            result: list[int] = digest(data)
+            assert len(result) == 32 and result[0] == 186 and result[31] == 173
+        else:
+            assert mode == "populated"
+            for kind in range(6):
+                result: list[int] = populated(kind, data)
+                assert len(result) == (28 if kind == 0 or kind == 4 else 32 if kind == 1 or kind == 5 else 48 if kind == 2 else 64)
+        assert len(data) == 3 and data[0] == 97 and data[1] == 98 and data[2] == 99
+    data.append(100)
+    assert len(data) == 4
+    print("SHA-2 owner lifetime: OK")
+
+
+main()

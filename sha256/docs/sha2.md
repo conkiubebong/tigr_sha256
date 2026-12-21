@@ -49,3 +49,21 @@ reuses the buffers, and one-shot hashing finalizes its private state.
 To check native memory while exercising streaming copies and reset, run
 `daomai run --native --no-cache --mem-stats --path . tests/test_sha2_memory.tg -- 30`
 and repeat with 1,000 rounds.
+
+The native owner regression is `tests/test_sha2_owner_lifetime.tg`. Build it
+with `--strict --release --mem-stats --mem-debug --path .`, then run each of
+`ctor`, `digest` and `populated` at 1, 10, 50 and 100 rounds. For example,
+`owner.exe 100 populated` must finish with `live=0` on Windows. The populated
+case covers all six SHA-2 variants and uses returned digest bytes after the
+state owners are gone. Keep the caller's input list alive across these calls.
+
+`tests/test_sha2_owner_vectors.tg` additionally prints the digest of every
+stored SHA-2 vector after checking streaming splits, repeated snapshots,
+independent copies, reset and finalization. Run it from the repository root
+with `daomai run --path . --path tests tests/test_sha2_owner_vectors.tg`.
+
+The bounded managed owners are private implementation details. The cleanup
+introduced in `5b6adfb` is retained without changing the state representation or
+any method body. The documented constructors, methods, `block_size` and
+`digest_size` remain unchanged. The regression coverage does not change hash
+algorithms.

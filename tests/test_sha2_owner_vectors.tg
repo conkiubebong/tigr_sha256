@@ -1,0 +1,42 @@
+"""Verify state lifetimes at every stored SHA-2 vector and print digest bytes."""
+
+from support import read_lines, unhex, tohex
+from sha2 import Hasher, new_hasher
+
+
+def check(name: str, data: list[int], expected: str) -> None:
+    """Check streaming splits, snapshots, independent copies and reset."""
+    state: Hasher = new_hasher(name)
+    split: int = len(data) // 2
+    state.update_range(data, 0, split)
+    saved: Hasher = state.copy()
+    prefix: list[int] = state.digest()
+    prefix_again: list[int] = saved.digest()
+    assert prefix == prefix_again
+    state.update_range(data, split, len(data))
+    saved.update_range(data, split, len(data))
+    result: list[int] = state.digest()
+    repeat: list[int] = state.digest()
+    copy_result: list[int] = saved.finalize()
+    assert result == repeat and result == copy_result
+    encoded: str = tohex(result)
+    assert encoded == expected
+    state.reset()
+    for i in range(len(data)):
+        state.update_range(data, i, i + 1)
+    reset_result: list[int] = state.finalize()
+    assert reset_result == result
+    print(name + " " + str(len(data)) + " " + encoded)
+
+
+def main() -> None:
+    """Use the established Go/Rust-cross-checked vector file without regenerating it."""
+    lines: list[str] = read_lines("tests/vectors/sha2.txt")
+    for line in lines:
+        fields: list[str] = line.split("\t")
+        data: list[int] = unhex(fields[1])
+        check(fields[0], data, fields[2])
+    print("SHA-2 owner vectors: OK")
+
+
+main()
